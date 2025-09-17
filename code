@@ -1,0 +1,217 @@
+Task 1
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Bidding App',
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text('Bidding Page'),
+        ),
+        body: Center(
+          child: MaximumBid(),
+        ),
+      ),
+    );
+  }
+}
+
+class MaximumBid extends StatefulWidget {
+  @override
+  _MaximumBidState createState() => _MaximumBidState();
+}
+
+class _MaximumBidState extends State<MaximumBid> {
+  int bidAmount = 100; // initial bid
+
+  void increaseBid() {
+    setState(() {
+      bidAmount += 50; // increase by $50
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(
+          'Current Maximum Bid: \$${bidAmount}',
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+        ),
+        SizedBox(height: 20),
+        ElevatedButton(
+          onPressed: increaseBid,
+          child: Text('Increase Bid'),
+        ),
+      ],
+    );
+  }
+
+Task 2
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: InputPage(),
+    );
+  }
+}
+
+class InputPage extends StatefulWidget {
+  @override
+  _InputPageState createState() => _InputPageState();
+}
+
+class _InputPageState extends State<InputPage> {
+  final nameController = TextEditingController();
+  final ageController = TextEditingController();
+  final numberController = TextEditingController();
+  List<int> numbers = [];
+  String result = '';
+
+  void calculate() {
+    String name = nameController.text;
+    int age = int.tryParse(ageController.text) ?? 0;
+
+    if (age < 18) {
+      setState(() {
+        result = "Sorry $name, you are not eligible to register.";
+      });
+      return;
+    }
+
+    if (numbers.isEmpty) return;
+
+    int sumEven = 0;
+    int sumOdd = 0;
+    int largest = numbers[0];
+    int smallest = numbers[0];
+
+    for (int num in numbers) {
+      if (num % 2 == 0) sumEven += num;
+      else sumOdd += num;
+
+      if (num > largest) largest = num;
+      if (num < smallest) smallest = num;
+    }
+
+    setState(() {
+      result =
+          "Sum of even numbers: $sumEven\nSum of odd numbers: $sumOdd\nLargest: $largest\nSmallest: $smallest";
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Dart Input Example")),
+      body: Padding(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          children: [
+            TextField(controller: nameController, decoration: InputDecoration(labelText: 'Name')),
+            TextField(controller: ageController, decoration: InputDecoration(labelText: 'Age'), keyboardType: TextInputType.number),
+            TextField(controller: numberController, decoration: InputDecoration(labelText: 'Enter a number'), keyboardType: TextInputType.number),
+            SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: () {
+                int? num = int.tryParse(numberController.text);
+                if (num != null) {
+                  numbers.add(num);
+                  numberController.clear();
+                }
+              },
+              child: Text('Add Number'),
+            ),
+            SizedBox(height: 10),
+            ElevatedButton(onPressed: calculate, child: Text('Calculate')),
+            SizedBox(height: 20),
+            Text(result),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+}
+Task 3
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(NumberPyramidApp());
+}
+
+class NumberPyramidApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: PyramidPage(),
+    );
+  }
+}
+
+class PyramidPage extends StatefulWidget {
+  @override
+  _PyramidPageState createState() => _PyramidPageState();
+}
+
+class _PyramidPageState extends State<PyramidPage> {
+  final nController = TextEditingController();
+  String pyramid = '';
+
+  void generatePyramid() {
+    int? n = int.tryParse(nController.text);
+    if (n == null) {
+      setState(() {
+        pyramid = "Please enter a valid number.";
+      });
+      return;
+    }
+
+    String result = '';
+    for (int i = 1; i <= n; i++) {
+      for (int j = 1; j <= i; j++) {
+        result += "$j ";
+      }
+      result += "\n";
+    }
+
+    setState(() {
+      pyramid = result;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Number Pyramid")),
+      body: Padding(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          children: [
+            TextField(controller: nController, decoration: InputDecoration(labelText: 'Enter n'), keyboardType: TextInputType.number),
+            ElevatedButton(onPressed: generatePyramid, child: Text("Generate Pyramid")),
+            SizedBox(height: 20),
+            Text(pyramid, style: TextStyle(fontSize: 18)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
